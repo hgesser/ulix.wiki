@@ -7,7 +7,7 @@ Install missing packages:
  
     sudo apt-get install texlive-xetex         # for xelatex
     sudo apt-get install texlive-latex-extra   # for "soul" and other packages
-    wget http://mirrors.ctan.org/macros/latex/contrib//adjmulticol.zip
+    wget http://mirrors.ctan.org/macros/latex/contrib/adjmulticol.zip
     unzip adjmulticol.zip
     cd adjmulticol
     sudo latex adjmulticol.ins
