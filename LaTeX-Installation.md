@@ -8,7 +8,11 @@ It takes various steps to get this running properly.
 XeTeX does not run with the default 256 MByte. Change it to 512 MByte.
 
 ### 2. Change language and keyboard (optional)
-After logging in (in text mode), switch language and keyboard to English: Type "export LANG=C" before running startx. From the Xfce menu select "Settings / Keyboard", switch to "Layout" tab, disable "Use system defaults" option, klick "Add", select "USA / International (AltGr dead keys)", then activate new "us" layout in list.
+After logging in (in text mode), switch language and keyboard to English: Type
+
+    export LANG=C
+
+before running startx. From the Xfce menu select "Settings / Keyboard", switch to "Layout" tab, disable "Use system defaults" option, klick "Add", select "USA / International (AltGr dead keys)", then activate new "us" layout in list.
 
 ### 3. Install missing packages:
 Open a terminal window and run the following commands:
@@ -30,6 +34,9 @@ Open a terminal window and run the following commands:
 ### 4. Modify ulix-book.nw:
 * remove "hidelinks" option from "hyperref" option (this hyperref version does not like it -- why?)
 * disable the font setting commands \set...font by placing a "%" character at the heads of the following lines (or find out how to install and enable the "Linux Libertine O", "Menlo" and "Linux Biolinum O" fonts in the VM):
+
+Lines
+
     \setmainfont ...
     \setmathsfont ...
     \setmonofont ...
