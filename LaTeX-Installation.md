@@ -7,13 +7,22 @@ Install missing packages:
  
     sudo apt-get install texlive-xetex         # for xelatex
     sudo apt-get install texlive-latex-extra   # for "soul" and other packages
-    wget http://mirrors.ctan.org/macros/latex/contrib/adjmulticol.zip
-    unzip adjmulticol.zip
-    cd adjmulticol
-    sudo latex adjmulticol.ins
+
     TEXD=/usr/share/texmf-texlive/tex/latex
-    sudo mkdir $TEXD/adjmulticol
-    sudo mv adjmulticol.sty $TEXD/adjmulticol
+    for PK in adjmulticol bytefield idxlayout; do
+      wget http://mirrors.ctan.org/macros/latex/contrib/$PK.zip
+      unzip $PK.zip; cd $PK
+      sudo latex $PK.ins
+      sudo mkdir $TEXD/$PK
+      sudo mv $PK.sty $TEXD/$PK/
+      cd ..
+    done
+    sudo texhash
+
+
+Modify ulix-book.nw:
+* remove hidelinks option from hyperref option
+
 
 (work in progress)
 
