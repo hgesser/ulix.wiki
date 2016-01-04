@@ -1,9 +1,17 @@
 This is a place to assemble instructions for setting up LaTeX so that the book compiles to PDF.
 
 ## Development VM
-Switch language and keyboard to English: Type "export LANG=C" before running startx. From the Xfce menu select "Settings / Keyboard", switch to "Layout" tab, disable "Use system defaults" option, klick "Add", select "USA / International (AltGr dead keys)", then activate new "us" layout in list.
 
-Install missing packages:
+It takes various steps to get this running properly.
+
+### 1. Modify virtual machine settings
+XeTeX does not run with the default 256 MByte. Change it to 512 MByte.
+
+### 2. Change language and keyboard (optional)
+After logging in (in text mode), switch language and keyboard to English: Type "export LANG=C" before running startx. From the Xfce menu select "Settings / Keyboard", switch to "Layout" tab, disable "Use system defaults" option, klick "Add", select "USA / International (AltGr dead keys)", then activate new "us" layout in list.
+
+### 3. Install missing packages:
+Open a terminal window and run the following commands:
  
     sudo apt-get install texlive-xetex         # for xelatex
     sudo apt-get install texlive-latex-extra   # for "soul" and other packages
@@ -19,12 +27,16 @@ Install missing packages:
     done
     sudo texhash
 
+### 4. Modify ulix-book.nw:
+* remove "hidelinks" option from "hyperref" option (this hyperref version does not like it -- why?)
+* disable the font setting commands \set...font by placing a "%" character at the heads of the following lines (or find out how to install and enable the "Linux Libertine O", "Menlo" and "Linux Biolinum O" fonts in the VM):
+    \setmainfont ...
+    \setmathsfont ...
+    \setmonofont ...
+    \setsansfont ...
 
-Modify ulix-book.nw:
-* remove hidelinks option from hyperref option
-
-
-(work in progress)
+### 5. Try making
+Now typing "make" in the tex-build/ directory should create a PDF file. Due to the changed fonts it will not look the same as the released PDF.
 
 
 ## OpenSuse 13.2
