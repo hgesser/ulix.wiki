@@ -33,7 +33,7 @@ Open a terminal window and run the following commands:
 
 ### 4. Install fonts (LinuxLibertine, LinuxBiolinum, Menlo)
 * Create a folder fonts/ in tex-build/ and copy the ttf files from http://sourceforge.net/projects/linuxlibertine/files/linuxlibertine/5.3.0/LinLibertineTTF_5.3.0_2012_07_02.tgz/download into the fonts/ folder
-* Search for the file Menlo.ttc (a ttf collection). On a Mac it can be found in /System/Library/Fonts/, but there are also download sources on the web. Move this to the fonts/ folder, too.
+* Search for the file Menlo.ttc (a ttf collection). On a Mac it can be found in /System/Library/Fonts/, but there are also [download sources](https://github.com/sakrist/SUITextView/blob/master/Menlo.ttc?raw=true) on the web. Move this to the fonts/ folder, too.
 
 ### 5. Modify ulix-book.nw:
 * remove "hidelinks" option from "\usepackage[...]{hyperref}" command (this hyperref version does not like it -- why?)
