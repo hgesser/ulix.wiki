@@ -31,9 +31,14 @@ Open a terminal window and run the following commands:
     done
     sudo texhash
 
-### 4. Modify ulix-book.nw:
+### 4. Install fonts (LinuxLibertine, LinuxBiolinum, Menlo)
+* Create a folder fonts/ in tex-build/ and copy the ttf files from http://sourceforge.net/projects/linuxlibertine/files/linuxlibertine/5.3.0/LinLibertineTTF_5.3.0_2012_07_02.tgz/download into the fonts/ folder
+* Search for the file Menlo.ttc (a ttf collection). On a Mac it can be found in /System/Library/Fonts/, but there are also download sources on the web. Move this to the fonts/ folder, too.
+
+### 5. Modify ulix-book.nw:
 * remove "hidelinks" option from "\usepackage[...]{hyperref}" command (this hyperref version does not like it -- why?)
-* disable the font setting commands \set...font by placing a "%" character at the heads of the following lines (or find out how to install and enable the "Linux Libertine O", "Menlo" and "Linux Biolinum O" fonts in the VM):
+* replace the \usepackage{xltxtra} command with \newcommand\XeLaTeX{XE\LaTeX{}}
+* disable the font setting commands \set...font by placing a "%" character at the heads of the following lines
 
 Lines
 
@@ -42,8 +47,30 @@ Lines
     \setmonofont ...
     \setsansfont ...
 
-### 5. Try making
-Now typing "make" in the tex-build/ directory should create a PDF file. Due to the changed fonts it will not look the same as the released PDF.
+Only if you have installed the fonts in step 4, add the following lines:
+
+    \setmainfont[
+         Mapping=tex-text, ExternalLocation=./fonts/,
+         UprightFont = LinLibertine_Rah.ttf,  BoldFont = LinLibertine_RBah.ttf,
+         ItalicFont = LinLibertine_RIah.ttf,  BoldItalicFont = LinLibertine_RBIah.ttf,
+      ]{LinLibertine}
+      
+    \setmathsfont(Digits,Latin,Greek)[
+         Numbers={Lining,Proportional}, ExternalLocation=./fonts/,
+         UprightFont = LinLibertine_Rah.ttf,  BoldFont = LinLibertine_RBah.ttf,
+         ItalicFont = LinLibertine_RIah.ttf,  BoldItalicFont = LinLibertine_RBIah.ttf,
+      ]{LinLibertine}
+        
+    \setmonofont[FakeStretch=.9, Scale=MatchLowercase, ExternalLocation=./fonts/]{Menlo.ttc}
+    
+    \setsansfont[
+         Mapping=tex-text, Scale=MatchLowercase, ExternalLocation = ./fonts/,
+         UprightFont = LinBiolinum_Rah.ttf,  BoldFont = LinBiolinum_RBah.ttf,
+         ItalicFont = LinBiolinum_RIah.ttf,  BoldItalicFont = LinBiolinum_RIah.ttf,
+      ]{LinBiolinum}
+
+### 6. Try making
+Now typing "make" in the tex-build/ directory should create a PDF file. There are still some minor differences between the results and the published Ulix book PDF file, but I guess it is as good as it can get.
 
 
 ## OpenSuse 13.2
