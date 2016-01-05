@@ -32,7 +32,7 @@ Open a terminal window and run the following commands:
     sudo texhash
 
 ### 4. Modify ulix-book.nw:
-* remove "hidelinks" option from "hyperref" option (this hyperref version does not like it -- why?)
+* remove "hidelinks" option from "\usepackage[...]{hyperref}" command (this hyperref version does not like it -- why?)
 * disable the font setting commands \set...font by placing a "%" character at the heads of the following lines (or find out how to install and enable the "Linux Libertine O", "Menlo" and "Linux Biolinum O" fonts in the VM):
 
 Lines
