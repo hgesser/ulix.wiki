@@ -1,5 +1,10 @@
 If you want to contribute to the Ulix project, please have a look at these notes.
 
+## General Notes
+
+* All of the Ulix book and source code is contained in one single file (ulix-book.nw). This is a direct consequence of the fact that the noweb tools (noweave, notangle) for Literate Programming do not support multiple source files.
+* The generated kernel source code gets written to two regular source code files (ulix.c, start.asm). There is no limit on the number of files that can be generated from a noweb source file, so in principle it would be possible to create the typical source directory hierarchy as it is known from other operating systems. Since those files are considered write-only files (following the Literate Programming approach), it made no sense to create several files plus the required header files.
+
 ## Notes for Code Contributions
 
 * If you find and fix an error in the Ulix code (C or Assembler, not a textual error in the book), please test your changes in the development VM that is provided via an external link.
