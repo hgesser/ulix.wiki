@@ -2,7 +2,7 @@
 
 Hi there! As I noticed that some people are actually watching Ulix and providing patches, I'd like to add some more information about the project.
 
-Ulix started as my PhD project, and I published my thesis (which contains a slightly different version of the Ulix book) in September 2015. Basically, from my point of view, the code is complete, since the goal was to create an educational resource (book and source code which is basically the same since this a literate programming) that could be used in OS development courses. I already used an earlier version three times for just that purpose.
+Ulix started as my PhD project, and I published my thesis (which contains a slightly different version of the Ulix book) in September 2015. Basically, from my point of view, the code is complete, since the goal was to create an educational resource (book and source code which is basically the same since this is literate programming) that could be used in OS development courses. I already used an earlier version three times for just that purpose.
 
 However, I'd love to see and integrate additions to the book/code so that this project can be kept alive and evolve. I will layout some of the problems that the current code has; those are the first things I'd like to see fixed, but -- at least in one case -- I don't know how to achieve this.
 ## Compilation Depends on Specific Environment
